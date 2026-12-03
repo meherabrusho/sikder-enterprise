@@ -94,6 +94,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const statusEl = form.querySelector(".form-status");
       const inquiryType = form.dataset.inquiryType || "Website Inquiry";
       const formData = new FormData(form);
+      // Spam honeypot: real visitors never see/check "botcheck"; silently drop bot submissions.
+      if (formData.get("botcheck")) return;
+      formData.delete("botcheck");
       const entries = Object.fromEntries(formData.entries());
 
       if (WEB3FORMS_KEY) {
@@ -102,11 +105,13 @@ document.addEventListener("DOMContentLoaded", () => {
             statusEl.className = "form-status is-ok";
             statusEl.textContent = "Sending your inquiry…";
           }
+          // Fixed fields are spread AFTER user entries so form fields can never override them.
           const payload = {
+            ...entries,
             access_key: WEB3FORMS_KEY,
             subject: `[Sikder Enterprise] ${inquiryType} — ${entries.name || ""}`,
             from_name: entries.name || "Website Visitor",
-            ...entries,
+            botcheck: false,
           };
           const res = await fetch("https://api.web3forms.com/submit", {
             method: "POST",

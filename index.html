@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Security: GitHub Pages cannot send custom headers, so CSP & referrer policy are set via meta tags -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Sikder Enterprise | 1st Class Civil &amp; Rail Infrastructure Contractor &amp; Subcontractor in Bangladesh</title>
   <meta name="description" content="Sikder Enterprise is a 1st Class civil engineering contractor, specialized subcontractor, and material supplier based in Kawran Bazar, Dhaka. Trusted execution partner on Dhaka Metro MRT Line-6 CP-07 with Larsen &amp; Toubro (L&amp;T), plus residential and commercial buildings across Bangladesh.">
   <meta name="robots" content="index, follow">
@@ -669,6 +672,8 @@
 
             <!-- Panel 1: Subcontract / ITB -->
             <form class="panel" id="panel-bid" role="tabpanel" aria-labelledby="tab-bid" data-inquiry-type="EPC / Subcontract Invitation to Bid">
+              <!-- Spam honeypot: hidden from humans; submissions with this checked are dropped -->
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none;">
               <div class="fields">
                 <div class="field">
                   <label for="bid-name">Your Name *</label>
@@ -714,6 +719,8 @@
 
             <!-- Panel 2: Building Owner -->
             <form class="panel" id="panel-owner" role="tabpanel" aria-labelledby="tab-owner" hidden data-inquiry-type="Building Construction Inquiry">
+              <!-- Spam honeypot: hidden from humans; submissions with this checked are dropped -->
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none;">
               <div class="fields">
                 <div class="field">
                   <label for="own-name">Your Name *</label>
@@ -759,6 +766,8 @@
 
             <!-- Panel 3: Prequalification Document Request -->
             <form class="panel" id="panel-prequal" role="tabpanel" aria-labelledby="tab-prequal" hidden data-inquiry-type="Prequalification Document Access Request">
+              <!-- Spam honeypot: hidden from humans; submissions with this checked are dropped -->
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none;">
               <div class="fields">
                 <div class="field">
                   <label for="pq-name">Requester Name &amp; Title *</label>
